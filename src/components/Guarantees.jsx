@@ -1,54 +1,68 @@
-import React from 'react';
+import React from "react";
+import { ShieldCheck, Clock, BadgeCheck } from "lucide-react";
+
+const guarantees = [
+  {
+    title: "Sécurité",
+    description:
+      "La sécurité est notre priorité. Nous privilégions l’honnêteté, la fiabilité et le respect dans chaque prestation.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Ponctualité",
+    description:
+      "La ponctualité est une règle d’or. Chaque service est organisé avec rigueur et flexibilité si nécessaire.",
+    icon: Clock,
+  },
+  {
+    title: "Assurance",
+    description:
+      "Un service disponible 24h/24 avec des prestataires notés après chaque mission pour garantir la qualité.",
+    icon: BadgeCheck,
+  },
+];
 
 const Guarantees = () => {
-  const guarantees = [
-    {
-      title: "Sécurité",
-      description: "La sécurité reste la priorité chez Kaf8 et est liée à la recherche de valeurs essentielles dont l'honnêteté, la fiabilité et le respect."
-    },
-    {
-      title: "Ponctualité",
-      description: "La ponctualité est une règle d'or. Néanmoins, avec l'accord mutuel entre les différentes parties, le service peut être différé."
-    },
-    {
-      title: "Assurance",
-      description: "Kaf8, c'est l'assurance d'avoir 24h/24 un service rapide, de qualité avec des prestataires qui ont le souci du détail et à qui vous pouvez attribuer une note après chaque prestation"
-    }
-  ];
-
   return (
-    <section className="bg-white py-16 px-6 lg:px-16">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-12 text-center">
-          Nos garanties
+    <section className="bg-white py-20 px-6">
+      <div className="max-w-7xl mx-auto text-center">
+        {/* Title */}
+        <h2 className="text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4">
+          Nos <span className="text-red-600">garanties</span>
         </h2>
+        <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-14">
+          Des engagements forts pour vous offrir une expérience fiable, rapide
+          et sécurisée.
+        </p>
 
-        {/* Desktop Layout */}
-        <div className="hidden lg:grid lg:grid-cols-3 gap-8">
-          {guarantees.map((guarantee, index) => (
-            <div key={index} className="text-center p-6">
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                {guarantee.title}
-              </h3>
-              <p className="text-base text-gray-600 leading-relaxed">
-                {guarantee.description}
-              </p>
-            </div>
-          ))}
-        </div>
+        {/* Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {guarantees.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={index}
+                className="group bg-gray-50 rounded-3xl p-8 text-center
+                           transition-all duration-300 hover:bg-white
+                           hover:shadow-xl hover:-translate-y-2"
+              >
+                {/* Icon */}
+                <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-red-100
+                                flex items-center justify-center
+                                group-hover:bg-red-600 transition">
+                  <Icon className="w-8 h-8 text-red-600 group-hover:text-white" />
+                </div>
 
-        {/* Mobile Layout */}
-        <div className="lg:hidden space-y-8">
-          {guarantees.map((guarantee, index) => (
-            <div key={index} className="text-center p-6 bg-gray-light rounded-2xl">
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
-                {guarantee.title}
-              </h3>
-              <p className="text-base text-gray-600 leading-relaxed">
-                {guarantee.description}
-              </p>
-            </div>
-          ))}
+                {/* Content */}
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                  {item.title}
+                </h3>
+                <p className="text-gray-600 leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

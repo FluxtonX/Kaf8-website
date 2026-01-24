@@ -1,90 +1,84 @@
-
-import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import React, { useState } from "react";
+import { Menu, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-   const navigate = useNavigate();
+  const navigate = useNavigate();
 
   return (
-    <header className="bg-[#E6F0FC] py-4 px-6 lg:px-16">
-      <nav className="flex items-center justify-between max-w-7xl mx-auto">
-        {/* Logo */}
-        <div 
-      className="flex items-center ml-10 cursor-pointer"
-      onClick={() => navigate("/")}
-    >
-      <img 
-        src="/logo.png"
-        alt="Kaf8 Logo" 
-        className="h-[75px] w-[75px] rounded-lg object-cover"
-      />
-    </div>
-        
-        {/* Mobile Menu Button */}
-        <button 
-          className="lg:hidden text-primary"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Toggle menu"
-        >
-          {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
+    <header className="sticky top-0 z-50">
+      {/* Background glass + gradient */}
+      <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 opacity-90" />
+      <div className="relative backdrop-blur-xl bg-white/10 border-b border-white/20">
 
-        {/* Desktop Navigation */}
-        <ul className="hidden lg:flex items-center gap-12 text-base font-medium">
-          <li>
-            <a href="#apropos" className="text-gray-700 hover:text-primary transition-colors">
-              À propos
-            </a>
-          </li>
-          <li>
-            <a href="#telecharger" className="text-gray-700 hover:text-primary transition-colors">
-              Télécharger l'application
-            </a>
-          </li>
-          <li>
-            <a href="#contact" className="text-gray-700 hover:text-primary transition-colors">
-              Nous contacter
-            </a>
-          </li>
-        </ul>
+        <nav className="max-w-7xl mx-auto px-6 lg:px-16 py-4 flex items-center justify-between text-base">
+
+          {/* Logo */}
+          <div
+            className="flex items-center gap-3 cursor-pointer"
+            onClick={() => navigate("/")}
+          >
+            <img
+              src="/logo.png"
+              alt="Kaf8 Logo"
+              className="h-[60px] w-[60px] rounded-xl object-cover shadow-lg"
+            />
+            <span className="hidden sm:block text-white font-semibold tracking-wide text-lg">
+              kaf8
+            </span>
+          </div>
+
+          {/* Desktop Navigation */}
+          <ul className="hidden lg:flex items-center gap-10 font-medium text-white">
+            {[
+              { label: "À propos", href: "#apropos" },
+              { label: "Télécharger", href: "#telecharger" },
+              { label: "Contact", href: "#contact" },
+            ].map((item) => (
+              <li key={item.label} className="relative group">
+                <a href={item.href} className="transition">
+                  {item.label}
+                </a>
+                {/* underline animée */}
+                <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-yellow-300 transition-all duration-300 group-hover:w-full" />
+              </li>
+            ))}
+          </ul>
+
+          {/* Mobile Menu Button */}
+          <button
+            className="lg:hidden text-white"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            {isMenuOpen ? <X size={30} /> : <Menu size={30} />}
+          </button>
+        </nav>
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="absolute top-20 left-0 right-0 bg-[#E6F0FC] shadow-lg lg:hidden z-50">
-            <ul className="flex flex-col p-6 gap-4">
-              <li>
-                <a 
-                  href="#apropos" 
-                  className="block py-2 text-gray-700 hover:text-primary transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  À propos
-                </a>
-              </li>
-              <li>
-                <a 
-                  href="#telecharger" 
-                  className="block py-2 text-gray-700 hover:text-primary transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Télécharger l'application
-                </a>
-              </li>
-              <li>
-                <a 
-                  href="#contact" 
-                  className="block py-2 text-gray-700 hover:text-primary transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Nous contacter
-                </a>
-              </li>
+          <div className="lg:hidden border-t border-white/20 bg-white/10 backdrop-blur-xl">
+            <ul className="flex flex-col px-6 py-6 gap-5 text-white">
+              {[
+                { label: "À propos", href: "#apropos" },
+                { label: "Télécharger l'application", href: "#telecharger" },
+                { label: "Nous contacter", href: "#contact" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className="block py-2 hover:text-yellow-300 transition"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         )}
-      </nav>
+      </div>
     </header>
   );
 };

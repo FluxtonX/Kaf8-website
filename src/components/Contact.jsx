@@ -9,207 +9,188 @@ const Contact = () => {
   });
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Form submitted:", formData);
-  };
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  try {
+    const response = await fetch("https://api.kaf8.org/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(formData),
+    });
+
+    if (!response.ok) {
+      throw new Error("Erreur lors de l'envoi");
+    }
+
+    alert("Message envoyé avec succès ✅");
+
+    // reset form
+    setFormData({
+      name: "",
+      email: "",
+      message: "",
+    });
+  } catch (error) {
+    alert("Erreur ❌, veuillez réessayer");
+    console.error(error);
+  }
+};
+
 
   return (
     <>
-      {/* Download App Section */}
-      <section className="bg-gray-100 py-16 px-6 lg:px-16">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            {/* Title */}
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-              Télécharger rapidement
-              <br />
-              l'application sur
-            </h2>
-
-            {/* App Store Buttons */}
-            <div className="flex flex-col gap-4 lg:gap-6">
-              <button
-                onClick={() => window.open("#", "_blank")}
-                className="inline-flex items-center justify-center bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <img src="/Vector.png" alt="" className="w-7 h-7" />
-                  <div className="text-left">
-                    <div className="text-xs">Télécharger dans</div>
-                    <div className="text-base font-semibold">l'App Store</div>
-                  </div>
-                </div>
-              </button>
-
-              <button
-                onClick={() => window.open("#", "_blank")}
-                className="inline-flex items-center justify-center bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <img src="/GooglePlay.png" alt="" className="w-7 h-7" />
-                  <div className="text-left">
-                    <div className="text-xs">Disponible sur</div>
-                    <div className="text-base font-semibold">
-                      Google Play Store
-                    </div>
-                  </div>
-                </div>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="bg-white py-16 overflow-hidden">
-        <div className="w-full pl-6 lg:pl-16">
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-12">
-            Nous contacter
+      {/* ================= DOWNLOAD APP ================= */}
+      <section className="relative bg-gradient-to-br from-[#432279] to-[#6b3cc9] py-20 px-6">
+        <div className="max-w-7xl mx-auto text-center text-white">
+          <h2 className="text-4xl lg:text-5xl font-extrabold mb-6">
+            Téléchargez l’application <br />
+            <span className="text-cyan-300">Kaf8 dès maintenant</span>
           </h2>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-start pr-0">
-            {/* Contact Form */}
-            <div className="space-y-6 pr-6 lg:pr-0">
-              <div>
-                <label className="block text-sm font-medium text-gray-900 mb-2">
-                  Votre nom
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Entrer votre nom ici"
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
-                />
+          <p className="text-lg text-white/80 max-w-2xl mx-auto mb-10">
+            Accédez rapidement à des prestataires fiables partout en Europe.
+          </p>
+
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <button className="flex items-center gap-3 bg-black text-white px-6 py-3 rounded-xl hover:scale-105 transition">
+              <img src="/Vector.png" className="w-6" />
+              <div className="text-left">
+                <p className="text-xs">Disponible sur</p>
+                <p className="font-semibold">App Store</p>
               </div>
+            </button>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-900 mb-2">
-                  Adresse e-mail
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="Entrer adresse e-mail"
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
-                />
+            <button className="flex items-center gap-3 bg-black text-white px-6 py-3 rounded-xl hover:scale-105 transition">
+              <a href="https://play.google.com/store/apps/details?id=com.kaf8.deliveryapp" target="_blank">
+              <img src="/GooglePlay.png" className="w-6" />
+              <div className="text-left">
+                <p className="text-xs">Disponible sur</p>
+                <p className="font-semibold">Google Play</p>
               </div>
+              </a>
+            </button>
+          </div>
+        </div>
+      </section>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-900 mb-2">
-                  Message
-                </label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Décrivez ici votre requête..."
-                  rows={5}
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none"
-                ></textarea>
-              </div>
+      {/* ================= CONTACT ================= */}
+      <section id="contact" className="bg-gray-50 py-20 px-6">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
 
-              <button
-                onClick={handleSubmit}
-                className="w-full lg:w-auto px-12 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
-              >
-                Envoyer
-              </button>
-            </div>
+          {/* FORM */}
+          <div className="bg-white p-8 lg:p-10 rounded-3xl shadow-xl">
+            <h3 className="text-3xl font-bold mb-6 text-gray-900">
+              Nous contacter
+            </h3>
 
-            {/* Contact Info Card with Background Shape */}
-            <div className="relative  ml-auto lg:w-[550px] w-full lg:-mr-6">
-              {/* Shape Image */}
-              <img
-                src="/bg.png"
-                alt=""
-                className="w-full h-auto object-cover block"
-                style={{ display: "block", maxWidth: "none" }}
+            <form className="space-y-5" onSubmit={handleSubmit}>
+              <input
+                type="text"
+                name="name"
+                placeholder="Votre nom"
+                value={formData.name}
+                onChange={handleChange}
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-600 outline-none"
               />
 
-              {/* Content ON TOP OF SHAPE */}
-              <div className="absolute top-0 left-0 w-full h-full flex flex-col p-10">
-                <h3 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-8">
-                  Kaf8
-                </h3>
+              <input
+                type="email"
+                name="email"
+                placeholder="Adresse e-mail"
+                value={formData.email}
+                onChange={handleChange}
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-600 outline-none"
+              />
 
-                <div className="space-y-4 mb-8">
-                  <div className="flex items-center gap-3 text-gray-900">
-                    <Phone size={20} className="text-blue-600" />
-                    <span className="text-base lg:text-lg">+33 212 22 12</span>
-                  </div>
+              <textarea
+                name="message"
+                rows="5"
+                placeholder="Votre message..."
+                value={formData.message}
+                onChange={handleChange}
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-600 outline-none resize-none"
+              />
 
-                  <div className="flex items-center gap-3 text-gray-900">
-                    <Mail size={20} className="text-blue-600" />
-                    <span className="text-base lg:text-lg">
-                      kaf8support@contact.com
-                    </span>
-                  </div>
-                </div>
+              <button
+                type="submit"
+                className="w-full bg-purple-600 text-white py-3 rounded-xl font-semibold hover:bg-purple-700 transition"
+              >
+                Envoyer le message
+              </button>
+            </form>
+          </div>
 
-                <p className="text-gray-900 mb-8 leading-relaxed text-sm lg:text-base">
-                  N'hésitez pas à nous contacter. <br />
-                  Nous nous ferons le plaisir de <br />
-                  vous répondre dans les meilleurs délais
-                </p>
+          {/* INFO CARD */}
+          <div className="relative bg-gradient-to-br from-purple-600 to-indigo-700 text-white p-10 rounded-3xl shadow-xl">
+            <h3 className="text-4xl font-bold mb-6">Kaf8</h3>
 
-                {/* Social Buttons */}
-                <div className="flex gap-4 mt-auto">
-                  <button className="w-10 h-10 bg-blue-600 text-white rounded-lg flex items-center justify-center hover:bg-blue-700 transition">
-                    <Facebook size={20} />
-                  </button>
-                  <button className="w-10 h-10 bg-blue-600 text-white rounded-lg flex items-center justify-center hover:bg-blue-700 transition">
-                    <Instagram size={20} />
-                  </button>
-                  <button className="w-10 h-10 bg-blue-600 text-white rounded-lg flex items-center justify-center hover:bg-blue-700 transition">
-                    <svg
-                      className="w-5 h-5"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
-                    </svg>
-                  </button>
-                </div>
+            <div className="space-y-4 mb-8">
+              <div className="flex items-center gap-3">
+                <Phone />
+                <span>+32 484 02 02 82</span>
               </div>
+
+              <div className="flex items-center gap-3">
+                <Mail />
+                <span>contact@kaf8.org</span>
+              </div>
+            </div>
+
+            <p className="text-white/80 mb-10">
+              Notre équipe vous répond rapidement pour toute demande
+              d’information ou de partenariat.
+            </p>
+
+            <div className="flex gap-4">
+              <a href="https://web.facebook.com/Yourdeliverydatabank/" 
+              target="_blank"
+              className="p-3 bg-white/10 rounded-xl hover:bg-white/20 transition">
+                <Facebook />
+              </a>
+              <a className="p-3 bg-white/10 rounded-xl hover:bg-white/20 transition">
+                <Instagram />
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Footer Links */}
-      <footer className="bg-white py-6 px-6 lg:px-16 border-t border-gray-200">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-center sm:justify-start gap-6 sm:gap-12 text-sm text-gray-900">
-          <button
-            onClick={() => window.open("#", "_blank")}
-            className="hover:text-blue-600 transition-colors"
-          >
-            Mentions légales & CGU
-          </button>
-          <button
-            onClick={() => window.open("#", "_blank")}
-            className="hover:text-blue-600 transition-colors"
-          >
-            Politique de confidentialité
-          </button>
-        </div>
+      {/* ================= FOOTER ================= */}
+           <footer className="relative overflow-hidden text-base">
+        {/* Dégradé de fond */}
+        <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 opacity-90" />
 
-        {/* Copyright Text */}
-        <div className="max-w-7xl mx-auto mt-4 text-center sm:text-left text-xs text-gray-700">
-          ©2021, kf8transconnect.com, Inc. All rights reserved. Rue Adelson
-          Castiaux 203; 7390 Quaregnon (BELGIUM)
+        {/* Effet glass */}
+        <div className="relative backdrop-blur-xl bg-white/10 border-t border-white/20">
+          <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-6 text-white">
+
+            {/* Liens */}
+            <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 items-center">
+              <button className="hover:text-yellow-300 transition duration-300">
+                Mentions légales & CGU
+              </button>
+              <button className="hover:text-yellow-300 transition duration-300">
+                Politique de confidentialité
+              </button>
+            </div>
+
+            {/* Séparateur mobile */}
+            <div className="block md:hidden w-24 h-px bg-white/30" />
+
+            {/* Copyright */}
+            <p className="opacity-80 text-center">
+              © 2026 <span className="font-semibold text-white">kaf8.org</span> — Tous droits réservés
+            </p>
+          </div>
         </div>
       </footer>
+
     </>
   );
 };

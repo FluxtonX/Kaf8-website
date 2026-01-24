@@ -21,7 +21,7 @@ const Footer = () => {
 
         <div className="mt-6 text-center">
           <p className="text-sm text-gray-500">
-            © 2023 Kaf8. Tous droits réservés.
+            © 2026 Kaf8. Tous droits réservés.
           </p>
         </div>
       </div>
